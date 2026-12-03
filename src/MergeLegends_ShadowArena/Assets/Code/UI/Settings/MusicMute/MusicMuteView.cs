@@ -20,7 +20,7 @@ namespace Code.UI.Settings.MusicMute
         private void OnDestroy()
             => _switcher.Changed -= OnSwitcherChanged;
 
-        public void SetValue(bool value) 
+        public void SetValue(bool value)
             => _switcher.SetValue(value);
 
         private void OnSwitcherChanged(bool? value)

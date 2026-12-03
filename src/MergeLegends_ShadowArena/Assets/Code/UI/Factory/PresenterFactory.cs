@@ -26,7 +26,9 @@ namespace Code.UI.Factory
         private readonly ICurrencyPresenterProvider _currencyPresenterProvider;
         private readonly ISettingsComponentsPresenterFactory _settingsComponentsPresenterFactory;
 
-        public PresenterFactory(IUIFactory uiFactory, ICurrencyPresenterProvider currencyPresenterProvider,
+        public PresenterFactory(
+            IUIFactory uiFactory,
+            ICurrencyPresenterProvider currencyPresenterProvider,
             ISettingsComponentsPresenterFactory settingsComponentsPresenterFactory)
         {
             _uiFactory = uiFactory;
@@ -65,7 +67,8 @@ namespace Code.UI.Factory
             return CreatePresenter(view, warningView => new WarningMessagePresenter(warningView, message));
         }
 
-        public ReloadScenePresenter CreateReloadScenePresenter(ReloadSceneView view,
+        public ReloadScenePresenter CreateReloadScenePresenter(
+            ReloadSceneView view,
             IReloadSceneService reloadSceneService)
         {
             return CreatePresenter(view, reloadSceneView
@@ -101,13 +104,16 @@ namespace Code.UI.Factory
             return presenter;
         }
 
-        private List<IHealth> GetHealths<TUnit>(IReadOnlyList<TUnit> units) where TUnit : MonoBehaviour
+        private List<IHealth> GetHealths<TUnit>(IReadOnlyList<TUnit> units)
+            where TUnit : MonoBehaviour
         {
             var healths = new List<IHealth>(units.Count);
 
             foreach (TUnit unit in units)
+            {
                 if (unit != null && unit.TryGetComponent(out IHealth health))
                     healths.Add(health);
+            }
 
             return healths;
         }

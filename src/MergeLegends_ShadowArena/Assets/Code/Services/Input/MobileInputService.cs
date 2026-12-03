@@ -5,7 +5,7 @@ namespace Code.Services.Input
 {
     public class MobileInputService : InputService
     {
-        protected override Vector2 GetTouchPosition() 
+        protected override Vector2 GetTouchPosition()
             => Touchscreen.current.primaryTouch.position.ReadValue();
     }
 }

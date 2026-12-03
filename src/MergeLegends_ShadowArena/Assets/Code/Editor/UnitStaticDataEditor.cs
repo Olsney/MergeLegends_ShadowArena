@@ -8,6 +8,14 @@ namespace Code.Editor
     [CustomEditor(typeof(UnitStaticData))]
     public class UnitStaticDataEditor : UnityEditor.Editor
     {
+        private static void Generate(UnitStaticData data)
+        {
+            Undo.RecordObject(data, "Generate unit stats");
+            data.UnitStatsByLevelIndexSetups ??= new List<UnitStatsByLevelIndexSetup>();
+            data.Generation.Apply(data.UnitStatsByLevelIndexSetups);
+            EditorUtility.SetDirty(data);
+        }
+
         public override void OnInspectorGUI()
         {
             var data = (UnitStaticData)target;
@@ -90,14 +98,6 @@ namespace Code.Editor
             }
 
             EditorGUI.indentLevel--;
-        }
-
-        private static void Generate(UnitStaticData data)
-        {
-            Undo.RecordObject(data, "Generate unit stats");
-            data.UnitStatsByLevelIndexSetups ??= new List<UnitStatsByLevelIndexSetup>();
-            data.Generation.Apply(data.UnitStatsByLevelIndexSetups);
-            EditorUtility.SetDirty(data);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Linq;
 using Code.StaticData;
+using Code.Units.Animation;
 using Code.Units.Audio;
 using UnityEngine;
 
@@ -8,9 +9,7 @@ namespace Code.Units.Attack
     public class MeleeAttacker : MonoBehaviour, IAttacker
     {
         private const float HitRadius = 0.50f;
-
-        public bool IsAttacking { get; private set; }
-
+        
         private UnitAnimator _animator;
         private AnimationEventsReader _animationEventsReader;
         private UnitNavmeshAgentMover _navmeshAgentMover;
@@ -23,6 +22,8 @@ namespace Code.Units.Attack
         private float _attackCooldown;
         private float _currentAttackCooldown;
         private bool _isActive;
+        
+        public bool IsAttacking { get; private set; }
 
         private void Awake()
         {

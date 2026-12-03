@@ -20,7 +20,8 @@ namespace Code.Services.ReloadSceneService
         private readonly IStaticDataService _staticData;
         private readonly ILevelService _levelService;
 
-        public ReloadSceneService(GameStateMachine gameStateMachine,
+        public ReloadSceneService(
+            GameStateMachine gameStateMachine,
             IPlayerUnitCellsProvider playerUnitCellsProvider,
             IEnemyCellsProvider enemyCellsProvider,
             IPlayerUnitsProvider playerUnitsProvider,

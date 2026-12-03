@@ -25,12 +25,12 @@ namespace Code.UI.ReloadScenes
             _buttonIdleAnimation.StartAnimation();
             _buttonAppearAnimation.StartAnimation();
         }
-        
+
         public void Show()
         {
             gameObject.SetActive(true);
         }
-        
+
         public void Hide()
         {
             gameObject.SetActive(false);

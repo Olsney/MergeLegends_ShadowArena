@@ -16,8 +16,11 @@ namespace Code.Infrastructure.States
         private TeamHealthBarPresenter _playerTeamHealthPresenter;
         private TeamHealthBarPresenter _enemyTeamHealthPresenter;
 
-        public GameLoopState(ICurrencyPresenterProvider currencyPresenterProvider, IPresenterFactory presenterFactory,
-            IPlayerUnitsProvider playerUnitsProvider, IEnemiesProvider enemiesProvider)
+        public GameLoopState(
+            ICurrencyPresenterProvider currencyPresenterProvider,
+            IPresenterFactory presenterFactory,
+            IPlayerUnitsProvider playerUnitsProvider,
+            IEnemiesProvider enemiesProvider)
         {
             _currencyPresenterProvider = currencyPresenterProvider;
             _presenterFactory = presenterFactory;

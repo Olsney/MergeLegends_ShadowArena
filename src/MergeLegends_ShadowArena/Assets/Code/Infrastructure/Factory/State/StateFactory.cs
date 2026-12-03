@@ -12,7 +12,7 @@ namespace Code.Infrastructure.Factory.State
             _container = container;
         }
 
-        public T GetState<T>() where T : class, IExitableState =>
-            _container.Resolve<T>();
+        public T GetState<T>()
+            where T : class, IExitableState => _container.Resolve<T>();
     }
 }

@@ -48,7 +48,8 @@ namespace Code.Units.UI.FloatingDamages
 
             Sequence sequence = DOTween.Sequence();
             sequence.Join(transform.DOMove(targetPosition, _duration).SetEase(Ease.OutQuad));
-            sequence.Join(_textMesh.DOColor(new Color(_originalColor.r, _originalColor.g, _originalColor.b, 0), _duration)
+            sequence.Join(_textMesh
+                .DOColor(new Color(_originalColor.r, _originalColor.g, _originalColor.b, 0), _duration)
                 .SetEase(Ease.InQuad));
             sequence.OnComplete(() => gameObject.SetActive(false));
 
@@ -56,7 +57,7 @@ namespace Code.Units.UI.FloatingDamages
             sequence.Play();
         }
 
-        public void Hide() 
+        public void Hide()
             => gameObject.SetActive(false);
     }
 }

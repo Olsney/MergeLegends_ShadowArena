@@ -13,8 +13,11 @@ namespace Code.Services.UnitStatsAutoGeneratorServices
             int lastLevelIndex = setups.Count - 1;
 
             if (levelIndex <= lastLevelIndex)
-                throw new ArgumentOutOfRangeException(nameof(levelIndex),
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(levelIndex),
                     $"Level {levelIndex} is handmade in {unitData.name}, use IUnitStatsService");
+            }
 
             UnitLevelStatsData lastStats = setups[lastLevelIndex].UnitLevelStatsData;
             UnitStatsGenerationSettings settings = unitData.Generation;
@@ -23,8 +26,9 @@ namespace Code.Services.UnitStatsAutoGeneratorServices
             return new UnitLevelStatsData
             {
                 Hp = Round(lastStats.Hp * Mathf.Pow(settings.HpGrowth, levelsAhead), settings.SignificantDigits),
-                Damage = Round(lastStats.Damage * Mathf.Pow(settings.DamageGrowth, levelsAhead),
-                    settings.SignificantDigits),
+                Damage = 
+                    Round(lastStats.Damage * Mathf.Pow(settings.DamageGrowth, levelsAhead), 
+                        settings.SignificantDigits),
                 ViewPrefab = lastStats.ViewPrefab
             };
         }

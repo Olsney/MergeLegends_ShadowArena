@@ -6,7 +6,8 @@ namespace Code.UI.Fights
     {
         private readonly BattleStateMachine _battleStateMachine;
 
-        public FightPresenter(StartFightView view, BattleStateMachine battleStateMachine) : base(view)
+        public FightPresenter(StartFightView view, BattleStateMachine battleStateMachine) 
+            : base(view)
         {
             _battleStateMachine = battleStateMachine;
         }

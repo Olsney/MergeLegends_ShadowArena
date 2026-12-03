@@ -14,7 +14,7 @@ namespace Code.StaticData
 #endif
 
         [HideInInspector] public string SceneName;
-        
+
         public Vector3 PlayerUnitsGridPlacesPosition;
         public Vector3 EnemiesGridPlacesPosition;
         public List<Vector3> ConfettiEffectSpawnPointPosition;

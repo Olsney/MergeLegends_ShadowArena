@@ -8,11 +8,11 @@ namespace Code.UI.DOTWeenAnimation
 {
     public class LoadingTextAnimation : MonoBehaviour
     {
-        [SerializeField] private float _dotInterval;
-        [SerializeField] private string _baseText = "Loading";
-
         private const int MaxDots = 3;
         private const char DotSymbol = '.';
+
+        [SerializeField] private float _dotInterval;
+        [SerializeField] private string _baseText = "Loading";
 
         private TextMeshProUGUI _loadingText;
         private CancellationTokenSource _cts;

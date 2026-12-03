@@ -18,8 +18,6 @@ namespace Code.Services.Audio
         private readonly IPersistentProgressService _progressService;
         private readonly ISaveLoadService _saveLoadProgress;
 
-        public bool IsMuted { get; private set; }
-
         public AudioService(
             ISoundProvider soundProvider,
             IStaticDataService staticDataService,
@@ -31,6 +29,8 @@ namespace Code.Services.Audio
             _progressService = progressService;
             _saveLoadProgress = saveLoadProgress;
         }
+
+        public bool IsMuted { get; private set; }
 
         public void PlaySound(GameSoundTypeId gameSoundTypeId)
         {

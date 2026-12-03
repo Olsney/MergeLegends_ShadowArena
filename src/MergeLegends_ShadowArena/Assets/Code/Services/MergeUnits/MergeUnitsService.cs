@@ -19,8 +19,6 @@ namespace Code.Services.MergeUnits
 
         private CellGridPlayerUnit _selectedCell;
 
-        public event Action<CellGridPlayerUnit> SelectionChanged;
-
         public MergeUnitsService(
             IUnitBuilder unitBuilder,
             IPlayerUnitGridSelectorService selectorService,
@@ -30,6 +28,8 @@ namespace Code.Services.MergeUnits
             _selectorService = selectorService;
             _audioService = audioService;
         }
+
+        public event Action<CellGridPlayerUnit> SelectionChanged;
 
         public void Initialize()
         {
@@ -108,7 +108,7 @@ namespace Code.Services.MergeUnits
             return newUnit;
         }
 
-        private static void SetUnitInCell(CellGridPlayerUnit cell2, GameObject newUnit)
+        private void SetUnitInCell(CellGridPlayerUnit cell2, GameObject newUnit)
             => cell2.SetUnit(newUnit);
 
         private void StartLevelUpEffect(GameObject newUnit)

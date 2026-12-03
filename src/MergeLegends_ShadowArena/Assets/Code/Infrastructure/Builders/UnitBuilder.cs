@@ -117,14 +117,30 @@ namespace Code.Infrastructure.Builders
                         rangedAttackSound: rangedAttackSound);
 
                     rangedAttackSound.Init(
-                        spawnClip: unitStaticData.GeneralData.UnitSoundData.RangedAttackSoundData.magicSphereAudio
+                        spawnClip: unitStaticData
+                            .GeneralData
+                            .UnitSoundData
+                            .RangedAttackSoundData
+                            .magicSphereAudio
                             .AudioClip,
-                        spawnVolume: unitStaticData.GeneralData.UnitSoundData.RangedAttackSoundData.magicSphereAudio
+                        spawnVolume: unitStaticData
+                            .GeneralData
+                            .UnitSoundData
+                            .RangedAttackSoundData
+                            .magicSphereAudio
                             .Volume,
-                        explodeClip: unitStaticData.GeneralData.UnitSoundData.RangedAttackSoundData
-                            .explosionMagicSphereAudio.AudioClip,
-                        explodeVolume: unitStaticData.GeneralData.UnitSoundData.RangedAttackSoundData
-                            .explosionMagicSphereAudio.Volume);
+                        explodeClip: unitStaticData
+                            .GeneralData
+                            .UnitSoundData
+                            .RangedAttackSoundData
+                            .explosionMagicSphereAudio
+                            .AudioClip,
+                        explodeVolume: unitStaticData
+                            .GeneralData
+                            .UnitSoundData
+                            .RangedAttackSoundData
+                            .explosionMagicSphereAudio
+                            .Volume);
                     break;
                 case BossAttacker boss:
                     var bossAttackSound = unit.GetComponentInChildren<BossAttackSound>();

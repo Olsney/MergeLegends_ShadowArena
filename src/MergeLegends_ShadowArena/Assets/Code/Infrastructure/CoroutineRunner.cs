@@ -4,7 +4,7 @@ namespace Code.Infrastructure
 {
     public class CoroutineRunner : MonoBehaviour, ICoroutineRunner
     {
-        private void Start() => 
+        private void Start() =>
             DontDestroyOnLoad(this);
     }
 }

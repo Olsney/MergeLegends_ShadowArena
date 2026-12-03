@@ -26,8 +26,11 @@ namespace Code.UI.Factory
             => CreatePresenter(view, healthBarView => new UnitHealthBarPresenter(healthBarView, health));
 
         public UnitLevelPresenter CreateUnitLevelPresenter(UnitLevelView view, int unitCurrentLevelIndex)
-            => CreatePresenter(view,
+        {
+            return CreatePresenter(
+                view,
                 levelView => new UnitLevelPresenter(levelView, _battleService, unitCurrentLevelIndex));
+        }
 
         public DamageFloatingPresenter CreateDamageFloatingPresenter(DamageFloatingView view, IHealth health)
             => CreatePresenter(view, floatingView => new DamageFloatingPresenter(floatingView, health));

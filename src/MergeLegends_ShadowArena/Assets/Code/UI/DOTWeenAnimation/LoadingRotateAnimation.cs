@@ -5,9 +5,9 @@ namespace Code.UI.DOTWeenAnimation
 {
     public class LoadingRotateAnimation : MonoBehaviour
     {
-        [SerializeField] private float _duration = 1f;
-
         private const float RotationAngle = 360f;
+
+        [SerializeField] private float _duration = 1f;
 
         private RectTransform _rectTransform;
         private Tween _tween;

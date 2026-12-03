@@ -39,7 +39,9 @@ namespace Code.Logic.EnemySpawners
             SpawnRandomCells(enemiesSpawnData, freeCells);
         }
 
-        private void SpawnFixedCells(IReadOnlyList<EnemySpawnData> data, List<ICellGrid> allCells,
+        private void SpawnFixedCells(
+            IReadOnlyList<EnemySpawnData> data, 
+            List<ICellGrid> allCells,
             List<ICellGrid> freeCells)
         {
             for (int i = 0; i < data.Count; i++)

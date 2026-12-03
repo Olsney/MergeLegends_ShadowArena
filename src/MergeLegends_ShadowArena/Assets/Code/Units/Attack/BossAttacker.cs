@@ -1,5 +1,6 @@
 using Code.Services.CameraMoves;
 using Code.StaticData;
+using Code.Units.Animation;
 using Code.Units.Audio;
 using Code.Units.Effects;
 using UnityEngine;
@@ -9,11 +10,9 @@ namespace Code.Units.Attack
 {
     public class BossAttacker : MonoBehaviour, IAttacker
     {
-        [SerializeField] private float _hitRadius = 2f;
-
         private const int MaxHits = 15;
 
-        public bool IsAttacking { get; private set; }
+        [SerializeField] private float _hitRadius = 2f;
 
         private ICameraShakeService _cameraShakeService;
         private CameraShakeToAttackData _cameraShakeToAttackData;
@@ -32,6 +31,8 @@ namespace Code.Units.Attack
         private float _attackCooldown;
         private float _currentAttackCooldown;
         private bool _isActive;
+
+        public bool IsAttacking { get; private set; }
 
         [Inject]
         private void Construct(ICameraShakeService cameraShakeService)
@@ -74,8 +75,12 @@ namespace Code.Units.Attack
             UpdateCooldown();
         }
 
-        public void Init(float damage, float cooldown, LayerMaskTypeId targetLayerMask,
-            CameraShakeToAttackData cameraShakeToAttackData, BossAttackSound bossAttackSound)
+        public void Init(
+            float damage,
+            float cooldown,
+            LayerMaskTypeId targetLayerMask,
+            CameraShakeToAttackData cameraShakeToAttackData,
+            BossAttackSound bossAttackSound)
         {
             _damage = damage;
             _attackCooldown = cooldown;

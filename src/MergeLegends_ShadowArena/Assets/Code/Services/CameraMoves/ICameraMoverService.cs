@@ -6,4 +6,3 @@ namespace Code.Services.CameraMoves
         void StartMoveToFight();
     }
 }
-

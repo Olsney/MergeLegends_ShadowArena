@@ -8,7 +8,6 @@ namespace Code.StaticData
     {
         public AudioClip AudioClip;
 
-        [Range(0f, 1f)] 
-        public float Volume = 1f;
+        [Range(0f, 1f)] public float Volume = 1f;
     }
 }

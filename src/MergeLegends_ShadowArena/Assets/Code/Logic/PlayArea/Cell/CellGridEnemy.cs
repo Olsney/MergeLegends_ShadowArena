@@ -17,7 +17,7 @@ namespace Code.Logic.PlayArea.Cell
 
             CellIndex = index;
         }
-        
+
         public void SetUnit(GameObject unit)
         {
             Unit = unit;

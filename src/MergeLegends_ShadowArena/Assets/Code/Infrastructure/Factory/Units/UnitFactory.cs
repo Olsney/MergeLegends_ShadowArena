@@ -30,8 +30,11 @@ namespace Code.Infrastructure.Factory.Units
             _unitStatsService = unitStatsService;
         }
 
-        public GameObject CreateUnit(UnitTypeId unitTypeId, UnitAttackTypeId unitAttackTypeId,
-            int unitCurrentLevelIndex, Vector3 position)
+        public GameObject CreateUnit(
+            UnitTypeId unitTypeId,
+            UnitAttackTypeId unitAttackTypeId,
+            int unitCurrentLevelIndex,
+            Vector3 position)
         {
             UnitStaticData unitStaticData = GetUnitStaticData(unitTypeId, unitAttackTypeId);
             GameObject unitPrefab = _unitStatsService.GetStats(unitStaticData, unitCurrentLevelIndex).ViewPrefab;

@@ -32,7 +32,8 @@ namespace Code.UI.Factory
         VictoryView CreateVictoryView();
         LoseView CreateLoseView();
         GameObject CreateTopLayerCanvas();
-        TView GetView<TView>() where TView : MonoBehaviour;
+        TView GetView<TView>() 
+            where TView : MonoBehaviour;
         GameObject CreateTutorialPoint();
         GameObject CreateTutorialOverlay();
     }

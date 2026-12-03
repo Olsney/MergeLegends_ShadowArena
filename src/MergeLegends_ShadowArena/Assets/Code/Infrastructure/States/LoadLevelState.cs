@@ -24,8 +24,7 @@ namespace Code.Infrastructure.States
             IPresenterFactory presenterFactory,
             IPersistentProgressService progressService,
             ICurrencyPresenterProvider currencyPresenterProvider,
-            ILoadingCurtainProvider loadingCurtainProvider
-        )
+            ILoadingCurtainProvider loadingCurtainProvider)
         {
             _stateMachine = stateMachine;
             _sceneLoader = sceneLoader;

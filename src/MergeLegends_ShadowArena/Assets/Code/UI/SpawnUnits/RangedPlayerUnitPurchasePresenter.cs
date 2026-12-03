@@ -9,8 +9,11 @@ namespace Code.UI.SpawnUnits
         private readonly IPlayerUnitPurchaseService _purchaseService;
         private readonly IPersistentProgressService _progressService;
 
-        public RangedPlayerUnitPurchasePresenter(RangedPlayerUnitPurchaseView view, IPlayerUnitPurchaseService purchase,
-            IPersistentProgressService progressService) : base(view)
+        public RangedPlayerUnitPurchasePresenter(
+            RangedPlayerUnitPurchaseView view,
+            IPlayerUnitPurchaseService purchase,
+            IPersistentProgressService progressService)
+            : base(view)
         {
             _purchaseService = purchase;
             _progressService = progressService;
@@ -32,8 +35,8 @@ namespace Code.UI.SpawnUnits
 
         private void OnSpawnClicked()
             => _purchaseService.BuyUnit(UnitAttackTypeId.Ranged);
-        
-        private void OnUpdatePrice() 
+
+        private void OnUpdatePrice()
             => View.ChangeValue(_progressService.Progress.WorldData.UnitsPriceData.rangedCurrentPrice.PriceValue);
     }
 }

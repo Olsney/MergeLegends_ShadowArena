@@ -8,9 +8,9 @@ namespace Code.Logic.LoadingCurtains
 {
     public class LoadingCurtain : MonoBehaviour
     {
-        [SerializeField] private CanvasGroup _canvasGroup;
-
         private const float FadeInDurationValue = 0.03f;
+
+        [SerializeField] private CanvasGroup _canvasGroup;
 
         private ILoadingCurtainProvider _loadingCurtainProvider;
         private CancellationTokenSource _fadeCts;

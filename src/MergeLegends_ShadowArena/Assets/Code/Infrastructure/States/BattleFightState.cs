@@ -9,7 +9,9 @@ namespace Code.Infrastructure.States
         private readonly IBattleService _battleService;
         private readonly ICameraMoverService _cameraMover;
 
-        public BattleFightState(GameStateMachine stateMachine, IBattleService battleService,
+        public BattleFightState(
+            GameStateMachine stateMachine,
+            IBattleService battleService,
             ICameraMoverService cameraMover)
         {
             _stateMachine = stateMachine;

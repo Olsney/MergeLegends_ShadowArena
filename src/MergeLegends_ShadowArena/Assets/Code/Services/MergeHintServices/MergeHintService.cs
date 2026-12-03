@@ -64,8 +64,10 @@ namespace Code.Services.MergeHintServices
             _selectedUnit = null;
 
             foreach (PlayerUnit unit in _hinted)
+            {
                 if (unit != null)
                     unit.Effects.Stop(UnitEffectTypeId.Merge);
+            }
 
             _hinted.Clear();
         }

@@ -11,7 +11,7 @@ namespace Code.ParticleBase
             _particles = GetComponent<ParticleSystem>();
         }
 
-        public float GetDuration() 
+        public float GetDuration()
             => _particles.main.duration;
 
         public void Play()

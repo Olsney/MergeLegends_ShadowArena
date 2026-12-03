@@ -7,7 +7,7 @@ namespace Code.Services.MusicProviders
     public class MusicRegister : MonoBehaviour
     {
         [SerializeField] private AudioMixerGroup _musicMixerGroup;
-        
+
         private IMusicProvider _musicProvider;
 
         [Inject]

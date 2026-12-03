@@ -10,7 +10,6 @@ namespace Code.UI.Tutorial
     [RequireComponent(typeof(Image))]
     public class SpotlightMask : MonoBehaviour, ICanvasRaycastFilter
     {
-        private static readonly int ColorId = Shader.PropertyToID("_Color");
         private static readonly int CenterId = Shader.PropertyToID("_Center");
         private static readonly int RadiusId = Shader.PropertyToID("_Radius");
         private static readonly int AspectId = Shader.PropertyToID("_Aspect");
@@ -34,7 +33,9 @@ namespace Code.UI.Tutorial
         private TutorialPointerSide _pointerSide;
 
         [Inject]
-        private void Construct(ICameraProvider cameraProvider, ITutorialPointerService pointerService,
+        private void Construct(
+            ICameraProvider cameraProvider,
+            ITutorialPointerService pointerService,
             IStaticDataService staticDataService)
         {
             _cameraProvider = cameraProvider;
@@ -74,7 +75,10 @@ namespace Code.UI.Tutorial
             Destroy(_material);
         }
 
-        public void ShowUI(RectTransform target, float radius = 100f, bool isPointerActive = true,
+        public void ShowUI(
+            RectTransform target,
+            float radius = 100f,
+            bool isPointerActive = true,
             TutorialPointerSide pointerSide = TutorialPointerSide.Left)
         {
             Prepare(radius, isPointerActive, pointerSide);
@@ -86,7 +90,10 @@ namespace Code.UI.Tutorial
             Refresh();
         }
 
-        public void ShowWorld(Transform target, float radius = 100f, bool isPointerActive = true,
+        public void ShowWorld(
+            Transform target,
+            float radius = 100f,
+            bool isPointerActive = true,
             TutorialPointerSide pointerSide = TutorialPointerSide.Left)
         {
             Prepare(radius, isPointerActive, pointerSide);
@@ -160,8 +167,10 @@ namespace Code.UI.Tutorial
             }
 
             if (_worldTarget != null)
+            {
                 return SpotlightTargetProjector.TryProjectWorld(_worldTarget, _cameraProvider.MainCamera,
                     out screenPoint);
+            }
 
             screenPoint = default;
             return false;

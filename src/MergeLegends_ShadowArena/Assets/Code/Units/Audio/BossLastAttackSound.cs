@@ -20,7 +20,7 @@ namespace Code.Units.Audio
         public void PlayHitSound(bool pitchActive = false)
         {
             StopSound();
-            
+
             if (pitchActive)
                 _audioSource.pitch = Random.Range(0.90f, 1.1f);
 

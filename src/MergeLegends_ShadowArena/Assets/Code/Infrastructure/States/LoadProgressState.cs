@@ -16,8 +16,11 @@ namespace Code.Infrastructure.States
         private readonly ISaveLoadService _saveLoadProgress;
         private readonly IStaticDataService _staticDataService;
 
-        public LoadProgressState(GameStateMachine gameStateMachine, IPersistentProgressService progressService,
-            ISaveLoadService saveLoadProgress, IStaticDataService staticDataService)
+        public LoadProgressState(
+            GameStateMachine gameStateMachine, 
+            IPersistentProgressService progressService,
+            ISaveLoadService saveLoadProgress, 
+            IStaticDataService staticDataService)
         {
             _gameStateMachine = gameStateMachine;
             _progressService = progressService;

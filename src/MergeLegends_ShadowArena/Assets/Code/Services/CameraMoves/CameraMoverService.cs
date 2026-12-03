@@ -26,7 +26,7 @@ namespace Code.Services.CameraMoves
         private void MoveCamera(CameraMoveTypeId typeId)
         {
             var settings = _staticDataService.GetCameraMoveData(typeId).GeneralSettings;
-            
+
             _cinemachineProvider.VirtualCamera.transform.DOMove(settings.TargetPosition, settings.Duration)
                 .SetEase(Ease.InOutQuad);
         }

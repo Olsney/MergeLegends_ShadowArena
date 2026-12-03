@@ -38,15 +38,6 @@ namespace Code.Units
         private void OnDestroy()
             => _unitDeath.Died -= DisableAgent;
 
-        public void InitConfig(float speed, float attackDistance)
-        {
-            _navMeshAgent.speed = speed;
-            _sqrStopDistance = attackDistance;
-        }
-
-        public void StartMoving()
-            => _isActive = true;
-
         private void Update()
         {
             if (_isActive == false)
@@ -61,13 +52,14 @@ namespace Code.Units
             UpdateAnimation();
         }
 
-        private void RotateToTarget()
+        public void InitConfig(float speed, float attackDistance)
         {
-            if (_unitTarget == null)
-                return;
-
-            transform.LookAt(_unitTarget.Transform);
+            _navMeshAgent.speed = speed;
+            _sqrStopDistance = attackDistance;
         }
+
+        public void StartMoving()
+            => _isActive = true;
 
         public IUnit GetCurrentTarget()
         {
@@ -80,6 +72,14 @@ namespace Code.Units
         public void DeactivateMoving()
         {
             StopMoving();
+        }
+
+        private void RotateToTarget()
+        {
+            if (_unitTarget == null)
+                return;
+
+            transform.LookAt(_unitTarget.Transform);
         }
 
         private void UpdateTarget()

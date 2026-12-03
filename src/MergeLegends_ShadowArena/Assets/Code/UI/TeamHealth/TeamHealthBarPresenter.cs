@@ -8,7 +8,8 @@ namespace Code.UI.TeamHealth
         private readonly List<IHealth> _healths;
         private readonly float _maxHealth;
 
-        public TeamHealthBarPresenter(TeamHealthBarView view, List<IHealth> healths) : base(view)
+        public TeamHealthBarPresenter(TeamHealthBarView view, List<IHealth> healths)
+            : base(view)
         {
             _healths = healths;
             _maxHealth = GetTotalMaxHealth();

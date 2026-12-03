@@ -8,7 +8,7 @@ namespace Code.Infrastructure
         [Inject]
         private void Construct(GameBootstrapper bootstrapper)
         {
-            if(bootstrapper != null) 
+            if (bootstrapper != null)
                 return;
 
             Instantiate(bootstrapper);

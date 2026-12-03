@@ -1,8 +1,8 @@
 ﻿namespace Code.Services.Windows
 {
-  public enum WindowType
-  {
-    None = 0,
-    Settings = 1,
-  }
+    public enum WindowType
+    {
+        None = 0,
+        Settings = 1,
+    }
 }

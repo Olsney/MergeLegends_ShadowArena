@@ -8,7 +8,7 @@ namespace Code.StaticData
     {
         public AudioData clubSwingAudio;
         [Range(0.1f, 3f)] public float clubSwingPitch;
-        
+
         public AudioData groundSlamAudio;
         [Range(0.1f, 3f)] public float groundSlamPitch;
     }
