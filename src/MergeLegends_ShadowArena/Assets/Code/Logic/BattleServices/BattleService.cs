@@ -54,11 +54,11 @@ namespace Code.Logic.BattleServices
         {
             for (int i = 0; i < units.Count; i++)
             {
-                units[i].UnitDeath.Dead += OnUnitDead;
+                units[i].UnitDeath.Died += OnUnitDied;
             }
         }
 
-        private void OnUnitDead()
+        private void OnUnitDied()
         {
             ValidateBattleState();
         }

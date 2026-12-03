@@ -54,7 +54,7 @@ namespace Code.Units.Attack
             _animationEventsReader.LastAttacked += OnLastAttack;
             _animationEventsReader.AttackEnded += OnAttackEnded;
             _navmeshAgentMover.TargetReached += StartAttack;
-            _unitDeath.Dead += StopAttacking;
+            _unitDeath.Died += StopAttacking;
         }
 
         private void OnDisable()
@@ -63,7 +63,7 @@ namespace Code.Units.Attack
             _animationEventsReader.LastAttacked -= OnLastAttack;
             _animationEventsReader.AttackEnded -= OnAttackEnded;
             _navmeshAgentMover.TargetReached -= StartAttack;
-            _unitDeath.Dead -= StopAttacking;
+            _unitDeath.Died -= StopAttacking;
         }
 
         private void Update()

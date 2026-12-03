@@ -12,7 +12,7 @@ namespace Code.Units
         private UnitAnimator _animator;
         private BoxCollider _collider;
 
-        public event Action Dead;
+        public event Action Died;
 
         private void Awake()
         {
@@ -42,7 +42,7 @@ namespace Code.Units
             _collider.enabled = false;
             _health.HealthChanged -= OnHealthChanged;
             _animator.PlayDeath();
-            Dead?.Invoke();
+            Died?.Invoke();
             Destroy(gameObject, TimeToDestroy);
         }
     }

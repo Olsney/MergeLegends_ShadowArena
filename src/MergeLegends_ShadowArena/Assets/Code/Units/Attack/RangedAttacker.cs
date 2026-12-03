@@ -42,18 +42,18 @@ namespace Code.Units.Attack
 
         private void OnEnable()
         {
-            _animationEventsReader.Attacked += OnAttack;
+            _animationEventsReader.Attacked += OnAttacked;
             _animationEventsReader.AttackEnded += OnAttackEnded;
-            _navmeshAgentMover.TargetReached += StartAttack;
-            _unitDeath.Dead += StopAttacking;
+            _navmeshAgentMover.TargetReached += OnTargetReached;
+            _unitDeath.Died += OnDied;
         }
 
         private void OnDisable()
         {
-            _animationEventsReader.Attacked -= OnAttack;
+            _animationEventsReader.Attacked -= OnAttacked;
             _animationEventsReader.AttackEnded -= OnAttackEnded;
-            _navmeshAgentMover.TargetReached -= StartAttack;
-            _unitDeath.Dead -= StopAttacking;
+            _navmeshAgentMover.TargetReached -= OnTargetReached;
+            _unitDeath.Died -= OnDied;
         }
 
         private void Update()
@@ -79,10 +79,10 @@ namespace Code.Units.Attack
         public void StartAttacking()
             => _isActive = true;
 
-        private void StopAttacking()
+        private void OnDied()
             => _isActive = false;
 
-        private void OnAttack()
+        private void OnAttacked()
         {
             _targetToAttack = _navmeshAgentMover.GetCurrentTarget();
 
@@ -100,7 +100,7 @@ namespace Code.Units.Attack
             IsAttacking = false;
         }
 
-        private void StartAttack()
+        private void OnTargetReached()
         {
             if (CanAttack() == false)
                 return;

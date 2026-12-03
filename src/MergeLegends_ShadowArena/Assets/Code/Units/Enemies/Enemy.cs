@@ -40,7 +40,7 @@ namespace Code.Units.Enemies
         private void Start()
         {
             _enemiesProvider.AddUnit(this);
-            UnitDeath.Dead += OnDead;
+            UnitDeath.Died += OnDied;
             _enemyHealth.HealthChanged += OnHealthChanged;
             Effects.Play(UnitEffectTypeId.Spawn);
         }
@@ -50,7 +50,7 @@ namespace Code.Units.Enemies
             Destroying?.Invoke();
             _enemiesProvider.RemoveUnit(this);
             _enemyHealth.HealthChanged -= OnHealthChanged;
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
         }
 
         public void ProcessUnit()
@@ -71,9 +71,9 @@ namespace Code.Units.Enemies
         private void OnHealthChanged()
             => Effects.Play(UnitEffectTypeId.Damage);
 
-        private void OnDead()
+        private void OnDied()
         {
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
             _enemiesProvider.RemoveUnit(this);
             IsDead = true;
         }

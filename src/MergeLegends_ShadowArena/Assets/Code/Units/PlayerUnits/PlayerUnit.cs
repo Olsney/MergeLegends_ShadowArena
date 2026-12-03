@@ -50,7 +50,7 @@ namespace Code.Units.PlayerUnits
         private void Start()
         {
             _playerUnitsProvider.AddUnit(this);
-            UnitDeath.Dead += OnDead;
+            UnitDeath.Died += OnDied;
             _playerUnitHealth.HealthChanged += OnHealthChanged;
             Effects.Play(UnitEffectTypeId.Spawn);
         }
@@ -59,7 +59,7 @@ namespace Code.Units.PlayerUnits
         {
             Destroying?.Invoke();
             _playerUnitsProvider.RemoveUnit(this);
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
             _playerUnitHealth.HealthChanged -= OnHealthChanged;
         }
 
@@ -84,9 +84,9 @@ namespace Code.Units.PlayerUnits
         private void OnHealthChanged()
             => Effects.Play(UnitEffectTypeId.Damage);
 
-        private void OnDead()
+        private void OnDied()
         {
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
             _playerUnitsProvider.RemoveUnit(this);
             IsDead = true;
         }

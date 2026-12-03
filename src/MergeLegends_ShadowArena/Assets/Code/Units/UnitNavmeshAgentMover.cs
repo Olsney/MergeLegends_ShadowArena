@@ -33,10 +33,10 @@ namespace Code.Units
         }
 
         private void Start()
-            => _unitDeath.Dead += DisableAgent;
+            => _unitDeath.Died += DisableAgent;
 
         private void OnDestroy()
-            => _unitDeath.Dead -= DisableAgent;
+            => _unitDeath.Died -= DisableAgent;
 
         public void InitConfig(float speed, float attackDistance)
         {

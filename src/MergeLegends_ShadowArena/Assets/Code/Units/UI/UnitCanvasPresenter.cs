@@ -12,9 +12,9 @@ namespace Code.Units.UI
         }
 
         public override void Initialize() 
-            => _unitDeath.Dead += View.Remove;
+            => _unitDeath.Died += View.Remove;
 
         public override void Dispose() 
-            => _unitDeath.Dead -= View.Remove;
+            => _unitDeath.Died -= View.Remove;
     }
 }
