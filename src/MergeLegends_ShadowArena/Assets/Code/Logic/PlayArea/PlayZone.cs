@@ -4,7 +4,7 @@ namespace Code.Logic.PlayArea
 {
     public class PlayZone : MonoBehaviour
     {
-        public void Remove() 
+        public void Remove()
             => Destroy(gameObject);
     }
 }

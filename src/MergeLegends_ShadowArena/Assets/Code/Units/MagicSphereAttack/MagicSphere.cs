@@ -50,8 +50,13 @@ namespace Code.Units.MagicSphereAttack
             Hit();
         }
 
-        public void Launch(float damage, LayerMaskTypeId targetLayerMask, float speed,
-            Vector3 position, IUnit targetUnit, RangedAttackSound rangedAttackSound)
+        public void Launch(
+            float damage,
+            LayerMaskTypeId targetLayerMask,
+            float speed,
+            Vector3 position,
+            IUnit targetUnit,
+            RangedAttackSound rangedAttackSound)
         {
             _damage = damage;
             _layerMask = 1 << (int)targetLayerMask;

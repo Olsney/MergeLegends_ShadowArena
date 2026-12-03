@@ -5,6 +5,8 @@ namespace Code.Units.PlayerUnits
 {
     public class PlayerUnitHealth : MonoBehaviour, IHealth
     {
+        public event Action HealthChanged;
+
         private float _currentValue;
 
         public float MaxValue { get; private set; }
@@ -22,8 +24,6 @@ namespace Code.Units.PlayerUnits
                 }
             }
         }
-
-        public event Action HealthChanged;
 
         public void Init(float hp)
         {

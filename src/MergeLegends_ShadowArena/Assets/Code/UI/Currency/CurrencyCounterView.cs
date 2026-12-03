@@ -47,14 +47,17 @@ namespace Code.UI.Currency
 
             long currentValue = _startValue;
 
-            _tween = DOTween.To(() => currentValue, x =>
-                {
-                    currentValue = Mathf.RoundToInt(x);
+            _tween = DOTween.To(
+                    () => currentValue,
+                    x =>
+                    {
+                        currentValue = Mathf.RoundToInt(x);
 
-                    if (_currencyText != null && _currencyText.TextMeshPro != null)
-                        _currencyText.TextMeshPro.text = currentValue.ToString();
-                    
-                }, endValue, _animationAddedDuration)
+                        if (_currencyText != null && _currencyText.TextMeshPro != null)
+                            _currencyText.TextMeshPro.text = currentValue.ToString();
+                    },
+                    endValue,
+                    _animationAddedDuration)
                 .SetEase(Ease.OutQuad)
                 .OnUpdate(() =>
                 {

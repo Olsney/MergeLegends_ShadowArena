@@ -27,11 +27,11 @@ namespace Code.Infrastructure.States
             }
         }
 
-        private void EnterLoadLevel() => 
-            _stateMachine.Enter<LoadProgressState>();
-
         public void Exit()
         {
         }
+
+        private void EnterLoadLevel() =>
+            _stateMachine.Enter<LoadProgressState>();
     }
 }

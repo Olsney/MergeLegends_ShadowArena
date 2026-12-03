@@ -31,7 +31,8 @@ namespace Code.Units.Effects
                 effect.Stop();
         }
 
-        private void Register<T>(UnitEffectTypeId typeId) where T : BaseEffect
+        private void Register<T>(UnitEffectTypeId typeId)
+            where T : BaseEffect
         {
             T effect = GetComponentInChildren<T>(true);
 

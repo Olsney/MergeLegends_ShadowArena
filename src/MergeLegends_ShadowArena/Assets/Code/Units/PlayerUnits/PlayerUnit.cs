@@ -1,5 +1,4 @@
 using System;
-using Code.Services.MergeUnits;
 using Code.StaticData;
 using Code.Units.Attack;
 using Code.Units.Effects;
@@ -10,6 +9,14 @@ namespace Code.Units.PlayerUnits
 {
     public class PlayerUnit : MonoBehaviour, IUnit
     {
+        private UnitNavmeshAgentMover _unitNavmeshAgentMover;
+        private IAttacker _attacker;
+        private IPlayerUnitsProvider _playerUnitsProvider;
+        private PlayerUnitHealth _playerUnitHealth;
+        private UnitAnimator _unitAnimator;
+        
+        public event Action Destroying;
+
         public UnitDeath UnitDeath { get; private set; }
         public UnitEffects Effects { get; private set; }
         public bool IsDead { get; private set; }
@@ -17,23 +24,9 @@ namespace Code.Units.PlayerUnits
         public int LevelIndex { get; private set; }
         public UnitAttackTypeId AttackType { get; private set; }
 
-        public event Action Destroying;
-
-        private UnitNavmeshAgentMover _unitNavmeshAgentMover;
-        private IAttacker _attacker;
-        private IPlayerUnitsProvider _playerUnitsProvider;
-        private PlayerUnitHealth _playerUnitHealth;
-        private UnitAnimator _unitAnimator;
-
         [Inject]
         private void Construct(IPlayerUnitsProvider playerUnitsProvider)
             => _playerUnitsProvider = playerUnitsProvider;
-
-        public void Init(int unitCurrentLevelIndex, UnitAttackTypeId attackTypeId)
-        {
-            LevelIndex = unitCurrentLevelIndex;
-            AttackType = attackTypeId;
-        }
 
         private void Awake()
         {
@@ -50,7 +43,7 @@ namespace Code.Units.PlayerUnits
         private void Start()
         {
             _playerUnitsProvider.AddUnit(this);
-            UnitDeath.Dead += OnDead;
+            UnitDeath.Died += OnDied;
             _playerUnitHealth.HealthChanged += OnHealthChanged;
             Effects.Play(UnitEffectTypeId.Spawn);
         }
@@ -59,8 +52,14 @@ namespace Code.Units.PlayerUnits
         {
             Destroying?.Invoke();
             _playerUnitsProvider.RemoveUnit(this);
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
             _playerUnitHealth.HealthChanged -= OnHealthChanged;
+        }
+
+        public void Init(int unitCurrentLevelIndex, UnitAttackTypeId attackTypeId)
+        {
+            LevelIndex = unitCurrentLevelIndex;
+            AttackType = attackTypeId;
         }
 
         public void ProcessUnit()
@@ -84,9 +83,9 @@ namespace Code.Units.PlayerUnits
         private void OnHealthChanged()
             => Effects.Play(UnitEffectTypeId.Damage);
 
-        private void OnDead()
+        private void OnDied()
         {
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
             _playerUnitsProvider.RemoveUnit(this);
             IsDead = true;
         }

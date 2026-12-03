@@ -6,7 +6,8 @@ namespace Code.UI.Settings.AudioMute
     {
         private readonly IAudioService _audioService;
 
-        public AudioMutePresenter(AudioMuteView view, IAudioService audioService) : base(view)
+        public AudioMutePresenter(AudioMuteView view, IAudioService audioService)
+            : base(view)
         {
             _audioService = audioService;
         }
@@ -17,7 +18,7 @@ namespace Code.UI.Settings.AudioMute
             View.SetValue(_audioService.IsMuted == false);
         }
 
-        public override void Dispose() 
+        public override void Dispose()
             => View.Changed -= OnChanged;
 
         private void OnChanged(bool? value)

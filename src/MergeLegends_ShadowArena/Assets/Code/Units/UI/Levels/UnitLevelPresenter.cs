@@ -8,7 +8,8 @@ namespace Code.Units.UI.Levels
         private readonly IBattleService _battleService;
         private readonly int _unitLevelIndex;
 
-        public UnitLevelPresenter(UnitLevelView view, IBattleService battleService, int unitLevelIndex) : base(view)
+        public UnitLevelPresenter(UnitLevelView view, IBattleService battleService, int unitLevelIndex)
+            : base(view)
         {
             _battleService = battleService;
             _unitLevelIndex = unitLevelIndex;
@@ -20,7 +21,7 @@ namespace Code.Units.UI.Levels
             View.SetValue(_unitLevelIndex);
         }
 
-        public override void Dispose() 
+        public override void Dispose()
             => _battleService.FightStarting -= View.Remove;
     }
 }

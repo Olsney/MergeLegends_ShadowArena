@@ -92,7 +92,7 @@ namespace Code.Infrastructure.States
         public void Exit()
         {
             _playerUnitGridSelectorService.ClearSelection();
-            
+
             _meleeSpawnPresenter.Dispose();
             _rangedSpawnPresenter.Dispose();
             _fightPresenter.Dispose();

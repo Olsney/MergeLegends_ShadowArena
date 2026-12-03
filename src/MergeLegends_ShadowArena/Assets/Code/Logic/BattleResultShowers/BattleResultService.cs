@@ -28,10 +28,16 @@ namespace Code.Logic.BattleResultShowers
         private readonly IAudioService _audioService;
         private readonly ILevelService _levelService;
 
-        public BattleResultService(IUIFactory uiFactory, IGameFactory gameFactory, IRewardServices rewardServices,
-            IPersistentProgressService progressService, ISaveLoadService saveLoadProgress,
-            IPresenterFactory presenterFactory, IReloadSceneService reloadSceneService,
-            IAudioService audioService, ILevelService levelService)
+        public BattleResultService(
+            IUIFactory uiFactory,
+            IGameFactory gameFactory,
+            IRewardServices rewardServices,
+            IPersistentProgressService progressService,
+            ISaveLoadService saveLoadProgress,
+            IPresenterFactory presenterFactory,
+            IReloadSceneService reloadSceneService,
+            IAudioService audioService,
+            ILevelService levelService)
         {
             _uiFactory = uiFactory;
             _gameFactory = gameFactory;
@@ -72,7 +78,8 @@ namespace Code.Logic.BattleResultShowers
 
             long rewardValue = levelData.VictoryRewardValue;
             var victoryPresenter = _presenterFactory.CreateVictoryPresenter(victoryView, rewardValue);
-            _presenterFactory.CreateReloadScenePresenter(victoryView.GetComponentInChildren<ReloadSceneView>(),
+            _presenterFactory.CreateReloadScenePresenter(
+                victoryView.GetComponentInChildren<ReloadSceneView>(),
                 _reloadSceneService);
 
             await victoryPresenter.PlaySequenceAsync();
@@ -88,11 +95,12 @@ namespace Code.Logic.BattleResultShowers
             LoseView loseView = _uiFactory.CreateLoseView();
 
             _audioService.PlaySound(GameSoundTypeId.GameLose);
-            
+
             int levelIndex = _progressService.Progress.WorldData.LevelData.CurrentLevelIndex;
             long rewardValue = _levelService.GetLevelData(levelIndex).LoseRewardValue;
             var losePresenter = _presenterFactory.CreateLosePresenter(loseView, rewardValue);
-            _presenterFactory.CreateReloadScenePresenter(loseView.GetComponentInChildren<ReloadSceneView>(),
+            _presenterFactory.CreateReloadScenePresenter(
+                loseView.GetComponentInChildren<ReloadSceneView>(),
                 _reloadSceneService);
 
             await losePresenter.PlaySequenceAsync();

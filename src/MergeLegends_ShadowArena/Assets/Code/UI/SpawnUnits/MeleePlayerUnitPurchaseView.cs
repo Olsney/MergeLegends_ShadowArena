@@ -16,6 +16,12 @@ namespace Code.UI.SpawnUnits
         private void Awake()
             => _priceText = GetComponentInChildren<MeleePriceText>();
 
+        private void OnEnable()
+            => _spawnButton.onClick.AddListener(OnSpawnButtonClick);
+
+        private void OnDisable()
+            => _spawnButton.onClick.RemoveListener(OnSpawnButtonClick);
+
         public void ChangeValue(long value)
         {
             if (value < 0)
@@ -24,16 +30,10 @@ namespace Code.UI.SpawnUnits
             _priceText.TextMeshPro.text = value.ToString();
         }
 
-        private void OnEnable()
-            => _spawnButton.onClick.AddListener(OnSpawnButtonClick);
-
-        private void OnDisable()
-            => _spawnButton.onClick.RemoveListener(OnSpawnButtonClick);
+        public void Remove()
+            => Destroy(gameObject);
 
         private void OnSpawnButtonClick()
             => SpawnClicked?.Invoke();
-
-        public void Remove()
-            => Destroy(gameObject);
     }
 }

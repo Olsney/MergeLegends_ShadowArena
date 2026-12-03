@@ -16,7 +16,9 @@ namespace Code.Infrastructure.Factory.Projectile
 
         private GameObject _playZone;
 
-        public ProjectileFactory(IInstantiator instantiator, IStaticDataService staticData,
+        public ProjectileFactory(
+            IInstantiator instantiator,
+            IStaticDataService staticData,
             ISceneProvider sceneProvider)
         {
             _instantiator = instantiator;

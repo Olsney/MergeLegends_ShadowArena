@@ -6,12 +6,10 @@ namespace Code.StaticData
     [Serializable]
     public class EnemySpawnData
     {
-        [Min(0)] 
-        public int LevelIndex;
+        [Min(0)] public int LevelIndex;
 
         public UnitAttackTypeId UnitAttackTypeId;
 
-        [Min(-1)] 
-        public int CellIndex = -1;
+        [Min(-1)] public int CellIndex = -1;
     }
 }

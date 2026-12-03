@@ -15,7 +15,7 @@ namespace Code.UI.DOTWeenAnimation
         private void Start()
         {
             _transform = transform;
-            
+
             if (_isActiveToStart)
                 StartAnimation();
         }

@@ -8,13 +8,13 @@ namespace Code.Infrastructure
     public class GameBootstrapper : MonoBehaviour, ICoroutineRunner
     {
         private GameStateMachine _gameStateMachine;
-        
+
         [Inject]
         private void Construct(GameStateMachine gameStateMachine)
         {
             _gameStateMachine = gameStateMachine;
         }
-        
+
         private void Start()
         {
             _gameStateMachine.Enter<BootstrapState>();

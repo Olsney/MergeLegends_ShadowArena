@@ -34,8 +34,7 @@ namespace Code.Units
                 transform.position,
                 FinderRadius,
                 _results,
-                _layerMask
-            );
+                _layerMask);
 
             float minSqrDistance = float.MaxValue;
 

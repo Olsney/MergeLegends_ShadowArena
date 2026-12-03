@@ -5,6 +5,8 @@ namespace Code.Units.Enemies
 {
     public class EnemyHealth : MonoBehaviour, IHealth
     {
+        public event Action HealthChanged;
+
         private float _currentValue;
 
         public float MaxValue { get; private set; }
@@ -23,8 +25,6 @@ namespace Code.Units.Enemies
             }
         }
 
-        public event Action HealthChanged;
-
         public void Init(float hp)
         {
             _currentValue = hp;
@@ -33,7 +33,7 @@ namespace Code.Units.Enemies
 
         public void TakeDamage(float damage)
         {
-            if (CurrentValue <= 0 || damage <= 0)
+            if (CurrentValue <= 0 || damage <= 0) 
                 return;
 
             CurrentValue = Mathf.Clamp(CurrentValue - damage, 0, MaxValue);

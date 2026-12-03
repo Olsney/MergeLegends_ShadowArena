@@ -11,13 +11,13 @@ namespace Code.Logic.PlayArea.Cell
 {
     public class CellGridPlayerUnit : MonoBehaviour, ICellGrid
     {
+        private IPersistentProgressService _persistentProgressService;
+        private ISaveLoadService _saveLoadService;
+
         public Transform Transform => transform;
         public GameObject Unit { get; private set; }
         public bool IsOccupied { get; private set; }
         public int CellIndex { get; private set; }
-        
-        private IPersistentProgressService _persistentProgressService;
-        private ISaveLoadService _saveLoadService;
 
         [Inject]
         private void Construct(IPersistentProgressService persistentProgressService, ISaveLoadService saveLoadService)

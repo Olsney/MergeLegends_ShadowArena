@@ -71,8 +71,10 @@ namespace Code.Services.LevelAutoGeneratorServices
                 enemies = ComposeEnemies(groups, targetPower, ++levelIndexOffset);
 
             for (int i = enemies.Count - 1; i >= 0 && enemies.Count > _maxEnemies; i--)
+            {
                 if (enemies[i].UnitAttackTypeId != UnitAttackTypeId.Boss)
                     enemies.RemoveAt(i);
+            }
 
             return enemies;
         }
@@ -102,12 +104,14 @@ namespace Code.Services.LevelAutoGeneratorServices
                     : (int)Math.Max(1, Math.Min(Math.Round(group.Count * commonScale), _maxEnemies + 1));
 
                 for (int i = 0; i < count; i++)
+                {
                     enemies.Add(new EnemySpawnData
                     {
                         LevelIndex = group.LevelIndex + levelIndexOffset,
                         UnitAttackTypeId = group.Type,
                         CellIndex = -1
                     });
+                }
             }
 
             return enemies;
@@ -131,8 +135,10 @@ namespace Code.Services.LevelAutoGeneratorServices
             int topLevelIndex = 0;
 
             foreach (EnemySpawnData enemy in level.EnemiesSpawnData)
+            {
                 if (enemy.UnitAttackTypeId != UnitAttackTypeId.Boss && enemy.LevelIndex > topLevelIndex)
                     topLevelIndex = enemy.LevelIndex;
+            }
 
             return topLevelIndex;
         }
@@ -168,11 +174,15 @@ namespace Code.Services.LevelAutoGeneratorServices
             List<GameLevelData> handmadeLevels = gameData.GameLevelsData;
 
             if (cycleLength < 2)
+            {
                 throw new InvalidOperationException("LevelAutoGeneration.BossEveryNLevels must be at least 2");
+            }
 
             if (handmadeLevels == null || handmadeLevels.Count < 2 * cycleLength)
+            {
                 throw new InvalidOperationException(
                     $"Level auto generation requires at least {2 * cycleLength} handmade levels in GameStaticData");
+            }
 
             _commonEnemyData = GetEnemyData(UnitAttackTypeId.Melee);
             _bossData = GetEnemyData(UnitAttackTypeId.Boss);
@@ -197,8 +207,10 @@ namespace Code.Services.LevelAutoGeneratorServices
             double nextHealth = _unitStats.GetStats(enemyData, lastLevelIndex + 1).Hp;
 
             if (lastHealth <= 0 || nextHealth <= lastHealth)
+            {
                 throw new InvalidOperationException(
                     $"{enemyData.name}: health must be positive and grow beyond the last level, check Hp Growth");
+            }
         }
 
         private double GetCalculatedPowerGrowthPerLevel(List<GameLevelData> levels, int cycleLength)

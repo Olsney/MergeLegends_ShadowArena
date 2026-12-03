@@ -16,9 +16,13 @@ namespace Code.Infrastructure.States
         private readonly IStaticDataService _staticData;
         private readonly ILevelService _levelService;
 
-        public ApplySettingsState(GameStateMachine gameStateMachine, IMusicService musicService,
-            IAudioService audioService, IPersistentProgressService persistentProgressService,
-            IStaticDataService staticData, ILevelService levelService)
+        public ApplySettingsState(
+            GameStateMachine gameStateMachine,
+            IMusicService musicService,
+            IAudioService audioService,
+            IPersistentProgressService persistentProgressService,
+            IStaticDataService staticData,
+            ILevelService levelService)
         {
             _gameStateMachine = gameStateMachine;
             _musicService = musicService;
@@ -31,12 +35,16 @@ namespace Code.Infrastructure.States
         public void Enter()
         {
             InitServices();
-            
+
             int levelIndex = _persistentProgressService.Progress.WorldData.LevelData.CurrentLevelIndex;
-            LocationTypeId location = _levelService.GetLevelData(levelIndex).Location; 
+            LocationTypeId location = _levelService.GetLevelData(levelIndex).Location;
             string sceneName = _staticData.GetLocation(location).SceneName;
 
             _gameStateMachine.Enter<LoadLevelState, string>(sceneName);
+        }
+
+        public void Exit()
+        {
         }
 
         private void InitServices()
@@ -44,10 +52,6 @@ namespace Code.Infrastructure.States
             _musicService.SetMute(_persistentProgressService.Progress.WorldData.SettingsData.MusicSettingsData.IsMuted);
             _audioService.SetMute(_persistentProgressService.Progress.WorldData.SettingsData.SoundSettingsData.IsMuted);
             _musicService.EnableMusic();
-        }
-
-        public void Exit()
-        {
         }
     }
 }

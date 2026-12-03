@@ -4,10 +4,10 @@ using Code.UI.Services.Windows;
 
 namespace Code.StaticData
 {
-  [Serializable]
-  public class WindowData
-  {
-    public WindowType windowType;
-    public WindowBase Template;
-  }
+    [Serializable]
+    public class WindowData
+    {
+        public WindowType windowType;
+        public WindowBase Template;
+    }
 }

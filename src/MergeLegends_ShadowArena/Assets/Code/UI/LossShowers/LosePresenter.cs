@@ -7,9 +7,12 @@ namespace Code.UI.LossShowers
     {
         private readonly ICurrencyPresenterProvider _currencyPresenterProvider;
         private readonly long _rewardValue;
-        
-        public LosePresenter(LoseView view, long rewardValue, 
-            ICurrencyPresenterProvider currencyPresenterProvider) : base(view)
+
+        public LosePresenter(
+            LoseView view,
+            long rewardValue,
+            ICurrencyPresenterProvider currencyPresenterProvider)
+            : base(view)
         {
             _rewardValue = rewardValue;
             _currencyPresenterProvider = currencyPresenterProvider;

@@ -4,7 +4,7 @@ namespace Code.Logic.BattleServices
 {
     public interface IBattleService
     {
-        void StartFight();
         event Action FightStarting;
+        void StartFight();
     }
 }

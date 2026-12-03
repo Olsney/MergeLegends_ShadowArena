@@ -1,5 +1,6 @@
 using Code.Infrastructure.Factory.Projectile;
 using Code.StaticData;
+using Code.Units.Animation;
 using Code.Units.Audio;
 using UnityEngine;
 using Zenject;
@@ -8,8 +9,6 @@ namespace Code.Units.Attack
 {
     public class RangedAttacker : MonoBehaviour, IAttacker
     {
-        public bool IsAttacking { get; private set; }
-
         private UnitTypeId _unitTypeId;
 
         private IProjectileFactory _projectileFactory;
@@ -28,6 +27,8 @@ namespace Code.Units.Attack
         private float _magicSphereSpeed;
         private bool _isActive;
 
+        public bool IsAttacking { get; private set; }
+
         [Inject]
         private void Construct(IProjectileFactory projectileFactory)
             => _projectileFactory = projectileFactory;
@@ -42,18 +43,18 @@ namespace Code.Units.Attack
 
         private void OnEnable()
         {
-            _animationEventsReader.Attacked += OnAttack;
+            _animationEventsReader.Attacked += OnAttacked;
             _animationEventsReader.AttackEnded += OnAttackEnded;
-            _navmeshAgentMover.TargetReached += StartAttack;
-            _unitDeath.Dead += StopAttacking;
+            _navmeshAgentMover.TargetReached += OnTargetReached;
+            _unitDeath.Died += OnDied;
         }
 
         private void OnDisable()
         {
-            _animationEventsReader.Attacked -= OnAttack;
+            _animationEventsReader.Attacked -= OnAttacked;
             _animationEventsReader.AttackEnded -= OnAttackEnded;
-            _navmeshAgentMover.TargetReached -= StartAttack;
-            _unitDeath.Dead -= StopAttacking;
+            _navmeshAgentMover.TargetReached -= OnTargetReached;
+            _unitDeath.Died -= OnDied;
         }
 
         private void Update()
@@ -64,8 +65,13 @@ namespace Code.Units.Attack
             UpdateCooldown();
         }
 
-        public void Init(float damage, float cooldown, LayerMaskTypeId targetLayerMask, float magicSphereSpeed,
-            UnitTypeId unitTypeId, RangedAttackSound rangedAttackSound)
+        public void Init(
+            float damage,
+            float cooldown,
+            LayerMaskTypeId targetLayerMask,
+            float magicSphereSpeed,
+            UnitTypeId unitTypeId,
+            RangedAttackSound rangedAttackSound)
         {
             _attackCooldown = cooldown;
             _unitTypeId = unitTypeId;
@@ -79,18 +85,26 @@ namespace Code.Units.Attack
         public void StartAttacking()
             => _isActive = true;
 
-        private void StopAttacking()
+        private void OnDied()
             => _isActive = false;
 
-        private void OnAttack()
+        private void OnAttacked()
         {
             _targetToAttack = _navmeshAgentMover.GetCurrentTarget();
 
             if (_targetToAttack == null)
                 return;
 
-            _projectileFactory.CreateMagicSphere(_unitTypeId, transform.position)
-                .Launch(_damage, _targetLayerMask, _magicSphereSpeed, transform.position, _targetToAttack,
+            _projectileFactory
+                .CreateMagicSphere(
+                    _unitTypeId,
+                    transform.position)
+                .Launch(
+                    _damage,
+                    _targetLayerMask,
+                    _magicSphereSpeed,
+                    transform.position,
+                    _targetToAttack,
                     _rangedAttackSound);
         }
 
@@ -100,7 +114,7 @@ namespace Code.Units.Attack
             IsAttacking = false;
         }
 
-        private void StartAttack()
+        private void OnTargetReached()
         {
             if (CanAttack() == false)
                 return;

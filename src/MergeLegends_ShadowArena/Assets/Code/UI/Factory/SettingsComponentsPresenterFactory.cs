@@ -19,10 +19,10 @@ namespace Code.UI.Factory
             _musicService = musicService;
         }
 
-        public AudioMutePresenter CreateAudioMutePresenter(AudioMuteView view) 
+        public AudioMutePresenter CreateAudioMutePresenter(AudioMuteView view)
             => CreatePresenter(view, audioMuteView => new AudioMutePresenter(audioMuteView, _audioService));
 
-        public MusicMutePresenter CreateMusicMutePresenter(MusicMuteView view) 
+        public MusicMutePresenter CreateMusicMutePresenter(MusicMuteView view)
             => CreatePresenter(view, musicMuteView => new MusicMutePresenter(musicMuteView, _musicService));
 
         private TPresenter CreatePresenter<TView, TPresenter>(TView view, Func<TView, TPresenter> factory)

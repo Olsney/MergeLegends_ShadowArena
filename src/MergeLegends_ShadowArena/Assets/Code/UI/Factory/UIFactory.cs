@@ -22,9 +22,6 @@ namespace Code.UI.Factory
 {
     public class UIFactory : IUIFactory
     {
-        public List<ISavedProgressReader> ProgressReaders { get; } = new();
-        public List<ISavedProgress> ProgressWriters { get; } = new();
-
         private readonly IInstantiator _instantiator;
         private readonly IAssetProvider _assets;
         private readonly IStaticDataService _staticDataService;
@@ -33,6 +30,9 @@ namespace Code.UI.Factory
         private GameObject _uiRoot;
         private GameObject _topLayerCanvas;
         private GameObject _tutorialCanvas;
+
+        public List<ISavedProgressReader> ProgressReaders { get; } = new();
+        public List<ISavedProgress> ProgressWriters { get; } = new();
 
         public UIFactory(
             IInstantiator instantiator,
@@ -100,7 +100,8 @@ namespace Code.UI.Factory
         public LoseView CreateLoseView()
             => CreateView<LoseView>(AssetPath.LoseWindowPath, _sceneProvider.Container);
 
-        public TView GetView<TView>() where TView : MonoBehaviour
+        public TView GetView<TView>()
+            where TView : MonoBehaviour
             => FindExistingView<TView>();
 
         public WindowBase CreateWindow(WindowType windowType)
@@ -137,7 +138,8 @@ namespace Code.UI.Factory
             ProgressWriters.Clear();
         }
 
-        private TView FindExistingView<TView>() where TView : MonoBehaviour
+        private TView FindExistingView<TView>()
+            where TView : MonoBehaviour
         {
             TView view = _uiRoot.GetComponentInChildren<TView>(true);
 
@@ -147,7 +149,8 @@ namespace Code.UI.Factory
             return view;
         }
 
-        private TView CreateView<TView>(string assetPath, Transform parent) where TView : MonoBehaviour
+        private TView CreateView<TView>(string assetPath, Transform parent)
+            where TView : MonoBehaviour
         {
             GameObject prefab = _assets.Load(assetPath);
             GameObject view = _instantiator.InstantiatePrefab(prefab, parent);

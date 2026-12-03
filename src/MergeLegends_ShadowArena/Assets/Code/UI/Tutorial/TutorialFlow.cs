@@ -114,8 +114,12 @@ namespace Code.UI.Tutorial
                 StartMergeUnitsStep);
         }
 
-        private void StartPurchaseStep(Component view, Action<Action> subscribe, Action<Action> unsubscribe,
-            int purchasesRequired, TutorialPointerSide pointerSide, Action onFinished)
+        private void StartPurchaseStep(
+            Component view,
+            Action<Action> subscribe,
+            Action<Action> unsubscribe,
+            int purchasesRequired, TutorialPointerSide pointerSide,
+            Action onFinished)
         {
             GetHider(view).Show();
 
@@ -219,7 +223,10 @@ namespace Code.UI.Tutorial
             view.FightClicked += OnFightClicked;
             _stopCurrentStep = () => view.FightClicked -= OnFightClicked;
 
-            _spotlightMask.ShowUI((RectTransform)view.transform, _config.StartFightButtonRadius, true,
+            _spotlightMask.ShowUI(
+                (RectTransform)view.transform,
+                _config.StartFightButtonRadius,
+                true,
                 TutorialPointerSide.Right);
         }
 

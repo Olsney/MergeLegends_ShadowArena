@@ -26,8 +26,6 @@ namespace Code.Services.Music
         private int _currentTrackIndex = -1;
         private bool _isActive;
 
-        public bool IsMuted { get; private set; }
-
         public MusicService(
             IMusicProvider musicProvider,
             IStaticDataService staticDataService,
@@ -39,6 +37,8 @@ namespace Code.Services.Music
             _progressService = progressService;
             _saveLoadProgress = saveLoadProgress;
         }
+
+        public bool IsMuted { get; private set; }
 
         public void SetMute(bool muted)
         {

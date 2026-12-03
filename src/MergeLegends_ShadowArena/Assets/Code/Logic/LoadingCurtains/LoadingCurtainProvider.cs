@@ -6,7 +6,7 @@ namespace Code.Core.LoadingCurtains
     {
         public LoadingCurtain LoadingCurtain { get; private set; }
 
-        public void SetLoadingCurtain(LoadingCurtain loadingCurtain) 
+        public void SetLoadingCurtain(LoadingCurtain loadingCurtain)
             => LoadingCurtain = loadingCurtain;
     }
 }

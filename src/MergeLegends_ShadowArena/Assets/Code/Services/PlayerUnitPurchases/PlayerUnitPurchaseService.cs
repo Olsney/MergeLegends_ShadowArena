@@ -16,8 +16,10 @@ namespace Code.Services.PlayerUnitPurchases
         private readonly IStaticDataService _staticDataService;
         private readonly IPresenterFactory _presenterFactory;
 
-        public PlayerUnitPurchaseService(IPlayerUnitSpawner playerUnitSpawnerService,
-            IPersistentProgressService progressService, IStaticDataService staticDataService,
+        public PlayerUnitPurchaseService(
+            IPlayerUnitSpawner playerUnitSpawnerService,
+            IPersistentProgressService progressService,
+            IStaticDataService staticDataService,
             IPresenterFactory presenterFactory)
         {
             _playerUnitSpawnerService = playerUnitSpawnerService;
@@ -60,7 +62,7 @@ namespace Code.Services.PlayerUnitPurchases
             return false;
         }
 
-        private void SpendCurrency(long price) 
+        private void SpendCurrency(long price)
             => _progressService.Progress.WorldData.CurrencyData.Spend(price);
 
         private void IncreaseUnitPrice(UnitAttackTypeId attackType)
@@ -81,7 +83,7 @@ namespace Code.Services.PlayerUnitPurchases
             }
         }
 
-        private void SpawnUnit(UnitAttackTypeId attackType) 
+        private void SpawnUnit(UnitAttackTypeId attackType)
             => _playerUnitSpawnerService.Spawn(attackType);
     }
 }

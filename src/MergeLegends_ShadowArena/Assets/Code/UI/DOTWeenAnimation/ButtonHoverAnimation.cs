@@ -15,9 +15,10 @@ namespace Code.UI.DOTWeenAnimation
         private Vector3 _originalScale;
         private Tween _hoverTween;
 
+        public event Action<bool> OnHoverStateChanged;
+
         public bool IsHovering { get; private set; }
 
-        public event Action<bool> OnHoverStateChanged;
 
         private void Awake()
         {

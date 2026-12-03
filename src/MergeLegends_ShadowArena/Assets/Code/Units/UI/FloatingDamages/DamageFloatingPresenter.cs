@@ -1,5 +1,4 @@
 using Code.UI;
-using UnityEngine;
 
 namespace Code.Units.UI.FloatingDamages
 {
@@ -8,7 +7,8 @@ namespace Code.Units.UI.FloatingDamages
         private readonly IHealth _health;
         private float _lastHealthValue;
 
-        public DamageFloatingPresenter(DamageFloatingView view, IHealth health) : base(view)
+        public DamageFloatingPresenter(DamageFloatingView view, IHealth health)
+            : base(view)
         {
             _health = health;
         }

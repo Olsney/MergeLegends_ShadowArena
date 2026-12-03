@@ -6,7 +6,8 @@ namespace Code.UI.Settings.MusicMute
     {
         private readonly IMusicService _musicService;
 
-        public MusicMutePresenter(MusicMuteView view, IMusicService musicService) : base(view)
+        public MusicMutePresenter(MusicMuteView view, IMusicService musicService)
+            : base(view)
         {
             _musicService = musicService;
         }

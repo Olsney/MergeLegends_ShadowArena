@@ -7,7 +7,8 @@ namespace Code.Units.UI.Health
         private readonly IHealth _health;
         private bool _isActive;
 
-        public UnitHealthBarPresenter(UnitHealthBarView view, IHealth health) : base(view)
+        public UnitHealthBarPresenter(UnitHealthBarView view, IHealth health)
+            : base(view)
         {
             _health = health;
         }
@@ -19,7 +20,7 @@ namespace Code.Units.UI.Health
             View.UpdateHealth(_health.CurrentValue / _health.MaxValue);
         }
 
-        public override void Dispose() 
+        public override void Dispose()
             => _health.HealthChanged -= OnHealthChanged;
 
         private void OnHealthChanged()

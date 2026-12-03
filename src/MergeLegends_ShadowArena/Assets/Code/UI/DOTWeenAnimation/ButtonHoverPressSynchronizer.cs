@@ -29,7 +29,7 @@ namespace Code.UI.DOTWeenAnimation
             _hoverAnimation.OnHoverStateChanged -= HandleHoverStateChanged;
         }
 
-        private void HandlePressed() 
+        private void HandlePressed()
             => _isPressed = true;
 
         private void HandleReleased()
@@ -44,7 +44,7 @@ namespace Code.UI.DOTWeenAnimation
 
         private void HandleHoverStateChanged(bool isHovering)
         {
-            if (_isPressed) 
+            if (_isPressed)
                 return;
 
             if (isHovering)

@@ -10,8 +10,11 @@ namespace Code.UI.Settings
         private readonly IUIFactory _uiFactory;
         private readonly ISettingsComponentsPresenterFactory _settingsComponentsPresenterFactory;
 
-        public SettingsPresenter(OpenSettingsView view, IUIFactory uiFactory,
-            ISettingsComponentsPresenterFactory settingsComponentsPresenterFactory) : base(view)
+        public SettingsPresenter(
+            OpenSettingsView view,
+            IUIFactory uiFactory,
+            ISettingsComponentsPresenterFactory settingsComponentsPresenterFactory)
+            : base(view)
         {
             _uiFactory = uiFactory;
             _settingsComponentsPresenterFactory = settingsComponentsPresenterFactory;
@@ -29,7 +32,7 @@ namespace Code.UI.Settings
 
             _settingsComponentsPresenterFactory.CreateAudioMutePresenter(settingsWindow
                 .GetComponentInChildren<AudioMuteView>());
-            
+
             _settingsComponentsPresenterFactory.CreateMusicMutePresenter(settingsWindow
                 .GetComponentInChildren<MusicMuteView>());
         }

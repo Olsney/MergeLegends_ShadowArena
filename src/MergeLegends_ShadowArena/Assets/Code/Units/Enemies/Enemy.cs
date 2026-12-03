@@ -8,18 +8,18 @@ namespace Code.Units.Enemies
 {
     public class Enemy : MonoBehaviour, IUnit
     {
-        public UnitDeath UnitDeath { get; private set; }
-        public UnitEffects Effects { get; private set; }
-        public bool IsDead { get; private set; }
-        public Transform Transform => transform;
-
-        public event Action Destroying;
-
         private UnitNavmeshAgentMover _unitNavmeshAgentMover;
         private IAttacker _attacker;
         private IEnemiesProvider _enemiesProvider;
         private EnemyHealth _enemyHealth;
         private UnitAnimator _unitAnimator;
+
+        public event Action Destroying;
+
+        public UnitDeath UnitDeath { get; private set; }
+        public UnitEffects Effects { get; private set; }
+        public bool IsDead { get; private set; }
+        public Transform Transform => transform;
 
         [Inject]
         private void Construct(IEnemiesProvider enemiesProvider)
@@ -29,10 +29,10 @@ namespace Code.Units.Enemies
         {
             UnitDeath = GetComponent<UnitDeath>();
             Effects = GetComponent<UnitEffects>();
-            
+
             _unitNavmeshAgentMover = GetComponent<UnitNavmeshAgentMover>();
             _enemyHealth = GetComponent<EnemyHealth>();
-            
+
             _attacker = GetComponentInChildren<IAttacker>();
             _unitAnimator = GetComponentInChildren<UnitAnimator>();
         }
@@ -40,7 +40,7 @@ namespace Code.Units.Enemies
         private void Start()
         {
             _enemiesProvider.AddUnit(this);
-            UnitDeath.Dead += OnDead;
+            UnitDeath.Died += OnDied;
             _enemyHealth.HealthChanged += OnHealthChanged;
             Effects.Play(UnitEffectTypeId.Spawn);
         }
@@ -50,7 +50,7 @@ namespace Code.Units.Enemies
             Destroying?.Invoke();
             _enemiesProvider.RemoveUnit(this);
             _enemyHealth.HealthChanged -= OnHealthChanged;
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
         }
 
         public void ProcessUnit()
@@ -67,13 +67,13 @@ namespace Code.Units.Enemies
             _unitNavmeshAgentMover.DeactivateMoving();
             _unitAnimator.PlayVictory();
         }
-        
+
         private void OnHealthChanged()
             => Effects.Play(UnitEffectTypeId.Damage);
 
-        private void OnDead()
+        private void OnDied()
         {
-            UnitDeath.Dead -= OnDead;
+            UnitDeath.Died -= OnDied;
             _enemiesProvider.RemoveUnit(this);
             IsDead = true;
         }

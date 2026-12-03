@@ -37,9 +37,9 @@ namespace Code.UI.SpawnUnits
                         .SetCurrentLevel(FirstLevelIndex)
                         .SetPosition(position)
                         .Build());
-                
+
                 _audioService.PlaySound(GameSoundTypeId.PlayerUnitSpawn);
-                
+
                 return;
             }
         }

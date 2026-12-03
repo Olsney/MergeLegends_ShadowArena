@@ -6,7 +6,8 @@ namespace Code.UI.ReloadScenes
     {
         private readonly IReloadSceneService _reloadSceneService;
 
-        public ReloadScenePresenter(ReloadSceneView view, IReloadSceneService reloadSceneService) : base(view)
+        public ReloadScenePresenter(ReloadSceneView view, IReloadSceneService reloadSceneService)
+            : base(view)
         {
             _reloadSceneService = reloadSceneService;
         }

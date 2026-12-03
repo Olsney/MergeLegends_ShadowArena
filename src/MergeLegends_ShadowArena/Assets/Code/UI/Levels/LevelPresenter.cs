@@ -6,7 +6,8 @@ namespace Code.UI.Levels
     {
         private readonly IPersistentProgressService _progressService;
 
-        public LevelPresenter(LevelView view, IPersistentProgressService progressService) : base(view)
+        public LevelPresenter(LevelView view, IPersistentProgressService progressService)
+            : base(view)
         {
             _progressService = progressService;
         }

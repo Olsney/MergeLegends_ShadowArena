@@ -15,9 +15,9 @@ namespace Code.Logic.BattleServices
 
         private bool _battleEnded;
 
-        public event Action FightStarting;
-
-        public BattleService(IPlayerUnitsProvider playerUnitsProvider, IEnemiesProvider enemiesProvider,
+        public BattleService(
+            IPlayerUnitsProvider playerUnitsProvider,
+            IEnemiesProvider enemiesProvider,
             IBattleResultService battleResultService)
         {
             _playerUnitsProvider = playerUnitsProvider;
@@ -25,6 +25,7 @@ namespace Code.Logic.BattleServices
             _battleResultService = battleResultService;
         }
 
+        public event Action FightStarting;
 
         public void StartFight()
         {
@@ -39,7 +40,8 @@ namespace Code.Logic.BattleServices
             SubscribeToDeath(_enemiesProvider.GetEnemies());
         }
 
-        private void ProcessUnits<T>(IReadOnlyList<T> units) where T : IUnit
+        private void ProcessUnits<T>(IReadOnlyList<T> units)
+            where T : IUnit
         {
             for (int i = 0; i < units.Count; i++)
             {
@@ -50,15 +52,16 @@ namespace Code.Logic.BattleServices
             }
         }
 
-        private void SubscribeToDeath<T>(IReadOnlyList<T> units) where T : IUnit
+        private void SubscribeToDeath<T>(IReadOnlyList<T> units)
+            where T : IUnit
         {
             for (int i = 0; i < units.Count; i++)
             {
-                units[i].UnitDeath.Dead += OnUnitDead;
+                units[i].UnitDeath.Died += OnUnitDied;
             }
         }
 
-        private void OnUnitDead()
+        private void OnUnitDied()
         {
             ValidateBattleState();
         }
@@ -88,7 +91,8 @@ namespace Code.Logic.BattleServices
             }
         }
 
-        private void CompleteBattle<T>(IReadOnlyList<T> units) where T : IUnit
+        private void CompleteBattle<T>(IReadOnlyList<T> units)
+            where T : IUnit
         {
             for (int i = 0; i < units.Count; i++)
             {

@@ -11,14 +11,14 @@ namespace Code.Logic.PlayArea.UnitInGridLogic
         private readonly IRaycastService _raycastService;
         private CellGridPlayerUnit _selectedCell;
 
-        public event Action<GameObject, Vector3> UnitCellChanged;
-        public event Action<CellGridPlayerUnit> UnitSelected;
-        public event Action SelectionCleared;
-
         public PlayerUnitGridSelectorService(IRaycastService raycastService)
         {
             _raycastService = raycastService;
         }
+
+        public event Action<GameObject, Vector3> UnitCellChanged;
+        public event Action<CellGridPlayerUnit> UnitSelected;
+        public event Action SelectionCleared;
 
         public void Initialize()
         {
@@ -31,7 +31,7 @@ namespace Code.Logic.PlayArea.UnitInGridLogic
             _raycastService.HitPerformed -= OnHitPerformed;
             _raycastService.EmptyHit -= OnHitEmpty;
         }
-        
+
         public void ClearSelection()
         {
             _selectedCell = null;

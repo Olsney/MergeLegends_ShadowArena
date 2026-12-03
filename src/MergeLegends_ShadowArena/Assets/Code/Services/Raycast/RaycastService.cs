@@ -9,13 +9,10 @@ namespace Code.Services.Raycast
     public class RaycastService : IDisposable, IInitializable, IRaycastService
     {
         private const string LayerMaskName = "CellGrid";
-        
+
         private readonly IInputService _inputService;
         private readonly ICameraProvider _cameraProvider;
         private readonly int _layerMask;
-
-        public event Action<RaycastHit> HitPerformed;
-        public event Action EmptyHit;
 
         public RaycastService(IInputService inputService, ICameraProvider cameraProvider)
         {
@@ -23,6 +20,9 @@ namespace Code.Services.Raycast
             _cameraProvider = cameraProvider;
             _layerMask = 1 << LayerMask.NameToLayer(LayerMaskName);
         }
+
+        public event Action<RaycastHit> HitPerformed;
+        public event Action EmptyHit;
 
         public void Initialize()
             => _inputService.Touched += PerformRaycast;
@@ -34,9 +34,9 @@ namespace Code.Services.Raycast
         {
             if (_cameraProvider == null || _cameraProvider.MainCamera == null)
                 return;
-            
+
             Ray ray = _cameraProvider.MainCamera.ScreenPointToRay(screenPoint);
-            
+
             if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, _layerMask))
             {
                 HitPerformed?.Invoke(hit);

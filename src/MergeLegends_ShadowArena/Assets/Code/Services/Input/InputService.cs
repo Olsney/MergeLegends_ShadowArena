@@ -13,14 +13,14 @@ namespace Code.Services.Input
         private readonly PointerEventData _pointerEventData;
         private readonly List<RaycastResult> _raycastResults = new();
 
-        public event Action<Vector2> Touched;
-
         public InputService()
         {
             _playerInput = new PlayerInput();
             _playerInput.Enable();
             _pointerEventData = new PointerEventData(EventSystem.current);
         }
+
+        public event Action<Vector2> Touched;
 
         public void Initialize()
             => _playerInput.Player.Touch.performed += OnTouchPerformed;
